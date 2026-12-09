@@ -1,24 +1,406 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<link rel="stylesheet" type="text/css" href="RAWKILLER1.css">
-	<title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RAWKILLER GAMING | Official Links</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080610;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+
+        /* Animated background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.25;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #8500ff;
+            top: -150px;
+            left: -150px;
+        }
+
+        body::after {
+            background: #0066ff;
+            bottom: -150px;
+            right: -150px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Profile section */
+
+        .profile {
+            margin-bottom: 35px;
+            animation: fadeUp 0.8s ease;
+        }
+
+        .logo-wrapper {
+            width: 190px;
+            height: 190px;
+            margin: 0 auto 25px;
+            padding: 5px;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg,
+                #a855f7,
+                #00d4ff,
+                #a855f7
+            );
+            box-shadow: 0 0 25px #8b2bff66,
+                        0 0 60px #8b2bff33;
+            animation: glow 3s infinite alternate;
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #100b1c;
+        }
+
+        .profile h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(25px, 6vw, 34px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(
+                90deg,
+                #ffffff,
+                #bb86fc,
+                #00d4ff
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .profile p {
+            font-size: 14px;
+            color: #aaa4b9;
+            letter-spacing: 1px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            padding: 8px 16px;
+            border: 1px solid #ffffff18;
+            border-radius: 50px;
+            background: #ffffff08;
+            color: #c8c1d5;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #00e5a0;
+            box-shadow: 0 0 10px #00e5a0;
+        }
+
+        /* Social links */
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: fadeUp 1s ease;
+        }
+
+        .social-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 18px;
+            padding: 18px 22px;
+            border: 1px solid #ffffff18;
+            border-radius: 16px;
+            background: linear-gradient(
+                135deg,
+                #ffffff0d,
+                #ffffff04
+            );
+            backdrop-filter: blur(15px);
+            color: white;
+            transition: all 0.35s ease;
+            overflow: hidden;
+        }
+
+        .social-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #ffffff0c,
+                transparent
+            );
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .social-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .social-card:hover {
+            transform: translateY(-5px);
+            border-color: #a855f7;
+            box-shadow: 0 10px 35px #8b2bff25;
+        }
+
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 13px;
+            background: #ffffff10;
+            flex-shrink: 0;
+        }
+
+        .social-icon img {
+            width: 27px;
+            height: 27px;
+            object-fit: contain;
+        }
+
+        .social-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .social-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .social-info p {
+            font-size: 11px;
+            color: #91899f;
+        }
+
+        .arrow {
+            font-size: 22px;
+            color: #a855f7;
+            transition: 0.3s;
+        }
+
+        .social-card:hover .arrow {
+            transform: translateX(5px);
+            color: #00d4ff;
+        }
+
+        /* Footer */
+
+        footer {
+            margin-top: 35px;
+            font-size: 11px;
+            color: #716a7e;
+            letter-spacing: 1px;
+        }
+
+        footer span {
+            color: #b77aff;
+        }
+
+        /* Animations */
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px #8b2bff55;
+            }
+            to {
+                box-shadow: 0 0 40px #00d4ff55;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 480px) {
+            body {
+                padding: 30px 20px;
+            }
+
+            .logo-wrapper {
+                width: 160px;
+                height: 160px;
+            }
+
+            .social-card {
+                padding: 15px;
+            }
+
+            .social-info h3 {
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-      <div class="container">
-           <div><img src="logo2.png" style="width: 350px; padding-left: 90px; padding-right: 90px; border-radius: 100%; border: 5px solid #9400D3; box-shadow: 0 5px 50px 0 #9400D3 inset,0 5px 50px 0 #9400D3,0 5px 50px 0 #9400D3 inset,0 5px 50px 0 #9400D3;"></div>
-      	   <div class="button">
-      	   	  <a href="https://openinapp.co/instagram/2d89f" target="_blank" ><img src="insta.png" style="width: 40px;" class="buttonn">
-              <a href="https://openinapp.co/instagram/2d89f" target="_blank" style="color: #a128d3">INSTAGRAM</a>
-      	   </div>
-      	    <div class="button">
-      	      <a href="https://discord.me/rawkillergaming" target="_blank" ><img src="discord.png" style="width: 40px;" class="buttonn"></a>
-      	   	  <a href="https://discord.me/rawkillergaming" target="_blank" style="color: #a128d3">DISCORD</a>
-      	   </div>
-      	    <div class="button">
-      	      <a href="https://openinapp.co/youtube/b17d2" target="_blank" ><img src="youtube.png" style="width: 40px;" class="buttonn">
-      	   	  <a href="https://openinapp.co/youtube/b17d2" target="_blank" style="color: #a128d3">YOUTUBE</a>
-      	   </div>
-      </div>
+
+    <main class="container">
+
+        <!-- Profile -->
+
+        <section class="profile">
+
+            <div class="logo-wrapper">
+                <img src="logo2.png"
+                     alt="Rawkiller Gaming Logo"
+                     class="logo">
+            </div>
+
+            <h1>RAWKILLER GAMING</h1>
+
+            <p>GAMING • ENTERTAINMENT • COMMUNITY</p>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                GAMER COMMUNITY
+            </div>
+
+        </section>
+
+        <!-- Social Links -->
+
+        <section class="social-links">
+
+            <!-- Instagram -->
+
+            <a href="https://openinapp.co/instagram/2d89f"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-card">
+
+                <div class="social-icon">
+                    <img src="insta.png" alt="Instagram">
+                </div>
+
+                <div class="social-info">
+                    <h3>INSTAGRAM</h3>
+                    <p>Follow for updates and highlights</p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+            <!-- Discord -->
+
+            <a href="https://discord.me/rawkillergaming"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-card">
+
+                <div class="social-icon">
+                    <img src="discord.png" alt="Discord">
+                </div>
+
+                <div class="social-info">
+                    <h3>DISCORD</h3>
+                    <p>Join our gaming community</p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+            <!-- YouTube -->
+
+            <a href="https://openinapp.co/youtube/b17d2"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-card">
+
+                <div class="social-icon">
+                    <img src="youtube.png" alt="YouTube">
+                </div>
+
+                <div class="social-info">
+                    <h3>YOUTUBE</h3>
+                    <p>Watch gaming videos and shorts</p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer>
+            © 2026 <span>RAWKILLER GAMING</span>. ALL RIGHTS RESERVED.
+        </footer>
+
+    </main>
+
 </body>
 </html>
