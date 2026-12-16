@@ -1,111 +1,200 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080610" />
+  <meta name="description" content="RAWKILLER GAMING — Gaming, Entertainment, and Community. Official social links hub for Instagram, Discord, and YouTube." />
+  <title>RAWKILLER GAMING | Official Social Hub</title>
 
-    <title>RAWKILLER GAMING | Official Links</title>
+  <!-- Google Fonts: Orbitron & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="RAWKILLER1.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="RAWKILLER1.css" />
 </head>
-
 <body>
+  <!-- Custom Desktop Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-    <main class="container">
+  <!-- 1. Animated Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb glow-orb--purple"></div>
+    <div class="glow-orb glow-orb--cyan"></div>
+    <div class="mouse-spotlight" id="mouseSpotlight"></div>
+    <canvas id="particleCanvas"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
 
-        <!-- Profile Section -->
+  <!-- Main Single-Page Hub -->
+  <main class="hub-wrapper">
+    <div class="hub-container">
 
-        <section class="profile">
+      <!-- 2. Brand Profile Section -->
+      <header class="brand-profile">
+        <div class="logo-stage">
+          <div class="logo-aura" aria-hidden="true"></div>
+          <div class="logo-ring">
+            <img
+              src="logo2.png"
+              alt="RAWKILLER GAMING Official Emblem"
+              class="brand-logo"
+              width="148"
+              height="148"
+            />
+          </div>
+        </div>
 
-            <div class="logo-wrapper">
-                <img src="logo2.png"
-                     alt="Rawkiller Gaming Logo"
-                     class="logo">
-            </div>
+        <h1 class="brand-title">RAWKILLER GAMING</h1>
+        <p class="brand-tagline">GAMING &bull; ENTERTAINMENT &bull; COMMUNITY</p>
 
-            <h1>RAWKILLER GAMING</h1>
+        <div class="status-badge" role="status" aria-label="Gamer Community Active">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">GAMER COMMUNITY</span>
+        </div>
+      </header>
 
-            <p>GAMING • ENTERTAINMENT • COMMUNITY</p>
+      <!-- 3. Social Media Link Cards -->
+      <section class="social-links" aria-label="Official Social Platforms">
 
-            <div class="status">
-                <span class="status-dot"></span>
-                GAMER COMMUNITY
-            </div>
+        <!-- Card 1: Instagram -->
+        <a
+          href="https://openinapp.co/instagram/2d89f"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-card social-card--instagram magnetic-card"
+          aria-label="Instagram — Follow for updates and highlights (opens in a new tab)"
+        >
+          <div class="card-shine" aria-hidden="true"></div>
+          <div class="card-border-glow" aria-hidden="true"></div>
 
-        </section>
+          <div class="card-icon-box" aria-hidden="true">
+            <svg class="platform-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ig-brand-grad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F58529" />
+                  <stop offset="35%" stop-color="#DD2A7B" />
+                  <stop offset="70%" stop-color="#8134AF" />
+                  <stop offset="100%" stop-color="#515BD4" />
+                </linearGradient>
+              </defs>
+              <path
+                fill="url(#ig-brand-grad)"
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+              />
+            </svg>
+          </div>
 
-        <!-- Social Links -->
+          <div class="card-content">
+            <h2 class="card-title">INSTAGRAM</h2>
+            <p class="card-desc">Follow for updates and highlights.</p>
+          </div>
 
-        <section class="social-links">
+          <div class="card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </div>
+        </a>
 
-            <a href="https://openinapp.co/instagram/2d89f"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="social-card">
+        <!-- Card 2: Discord -->
+        <a
+          href="https://discord.me/rawkillergaming"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-card social-card--discord magnetic-card"
+          aria-label="Discord — Join our gaming community (opens in a new tab)"
+        >
+          <div class="card-shine" aria-hidden="true"></div>
+          <div class="card-border-glow" aria-hidden="true"></div>
 
-                <div class="social-icon">
-                    <img src="insta.png" alt="Instagram">
-                </div>
+          <div class="card-icon-box" aria-hidden="true">
+            <svg class="platform-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                fill="#5865F2"
+                d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"
+              />
+            </svg>
+          </div>
 
-                <div class="social-info">
-                    <h3>INSTAGRAM</h3>
-                    <p>Follow for updates and highlights</p>
-                </div>
+          <div class="card-content">
+            <h2 class="card-title">DISCORD</h2>
+            <p class="card-desc">Join our gaming community.</p>
+          </div>
 
-                <span class="arrow">↗</span>
-            </a>
+          <div class="card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </div>
+        </a>
 
+        <!-- Card 3: YouTube -->
+        <a
+          href="https://openinapp.co/youtube/b17d2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-card social-card--youtube magnetic-card"
+          aria-label="YouTube — Watch gaming videos and shorts (opens in a new tab)"
+        >
+          <div class="card-shine" aria-hidden="true"></div>
+          <div class="card-border-glow" aria-hidden="true"></div>
 
-            <a href="https://discord.me/rawkillergaming"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="social-card">
+          <div class="card-icon-box" aria-hidden="true">
+            <svg class="platform-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                fill="#FF0033"
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+              />
+            </svg>
+          </div>
 
-                <div class="social-icon">
-                    <img src="discord.png" alt="Discord">
-                </div>
+          <div class="card-content">
+            <h2 class="card-title">YOUTUBE</h2>
+            <p class="card-desc">Watch gaming videos and shorts.</p>
+          </div>
 
-                <div class="social-info">
-                    <h3>DISCORD</h3>
-                    <p>Join our gaming community</p>
-                </div>
+          <div class="card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </div>
+        </a>
 
-                <span class="arrow">↗</span>
-            </a>
+      </section>
 
+      <!-- 4. Minimal Footer -->
+      <footer class="hub-footer">
+        <button type="button" class="share-btn" id="shareHubBtn" aria-label="Share RAWKILLER GAMING website link">
+          <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>SHARE HUB</span>
+        </button>
 
-            <a href="https://openinapp.co/youtube/b17d2"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="social-card">
+        <p class="copyright">
+          &copy; <span id="currentYear">2026</span> <span class="copyright-brand">RAWKILLER GAMING</span>. ALL RIGHTS RESERVED.
+        </p>
+      </footer>
 
-                <div class="social-icon">
-                    <img src="youtube.png" alt="YouTube">
-                </div>
+    </div>
+  </main>
 
-                <div class="social-info">
-                    <h3>YOUTUBE</h3>
-                    <p>Watch gaming videos and shorts</p>
-                </div>
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
-                <span class="arrow">↗</span>
-            </a>
-
-        </section>
-
-        <!-- Footer -->
-
-        <footer>
-            © 2026 <span>RAW KILLER GAMING</span>. ALL RIGHTS RESERVED.
-        </footer>
-
-    </main>
-
+  <!-- Scripts -->
+  <script src="script.js" defer></script>
 </body>
 </html>
