@@ -230,3 +230,49 @@
     }
 
     function render() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        if (pointer.active && !isTouchDevice) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 100 && dist > 0) {
+            const push = ((100 - dist) / 100) * 0.55;
+            p.x += (dx / dist) * push;
+            p.y += (dy / dist) * push;
+          }
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y < -8) p.y = height + 8;
+        if (p.x < -8) p.x = width + 8;
+        if (p.x > width + 8) p.x = -8;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(render);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        rafId = requestAnimationFrame(render);
+      }
+    });
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    render();
+  }
+})();
